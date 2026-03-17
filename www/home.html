@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="app-header compact">
+      <h1 class="app-name">Dashboard</h1>
+    </header>
+
+    <section class="card">
+      <h2 class="card-title">Welcome back!</h2>
+      <p id="userEmail" class="card-subtitle"></p>
+
+      <div class="actions">
+        <a class="btn" href="profile.html">Profile</a>
+        <button class="btn btn-outline" type="button" onclick="logoutUser()">Logout</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="cordova.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    firebase.auth().onAuthStateChanged((user) => {
+      if (!user) {
+        window.location.href = "auth.html";
+      } else {
+        const el = document.getElementById("userEmail");
+        if (el) {
+          el.innerText = user.email;
+        }
+      }
+    });
+    firebase.auth().onAuthStateChanged((user) => {
+  if (user) {
+    document.getElementById("userEmail").innerText = user.email;
+  } else {
+    window.location.href = "auth.html";
+  }
+});
+  </script>
+</body>
+</html>
